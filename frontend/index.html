@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Catalog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="page-title">📦 Products Catalog</h1>
+
+    <div class="container">
+     
+        <div class="card">
+            <h2 id="form-title">➕ Добавить продукт</h2>
+            <form id="product-form" class="form">
+                <input type="hidden" id="product-id">
+
+                <div class="form-group">
+                    <label for="name">Название:</label>
+                    <input type="text" id="name" class="input" placeholder="Введите название" required minlength="2" maxlength="80">
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Цена (₽):</label>
+                    <input type="number" id="price" class="input" placeholder="Введите цену" required min="0">
+                </div>
+
+                <div class="form-group checkbox">
+                    <label>
+                        <input type="checkbox" id="in-stock" checked>
+                        В наличии
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Добавить</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">Отмена</button>
+                </div>
+            </form>
+            <p id="form-error" class="error"></p>
+        </div>
+
+
+        <div class="card">
+            <h2>🔍 Фильтры</h2>
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Цена от:</label>
+                    <input type="number" id="filter-min-price" class="input filter-input" placeholder="от" min="0">
+                </div>
+                <div class="filter-group">
+                    <label>Цена до:</label>
+                    <input type="number" id="filter-max-price" class="input filter-input" placeholder="до" min="0">
+                </div>
+                <div class="filter-group checkbox">
+                    <label>
+                        <input type="checkbox" id="filter-in-stock">
+                        Только в наличии
+                    </label>
+                </div>
+                <button class="btn btn-secondary" id="apply-filters">Применить</button>
+                <button class="btn btn-secondary" id="clear-filters">Сбросить</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 Список продуктов</h2>
+            <div id="products-list" class="products-grid">
+                <div class="placeholder">Загрузка...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
